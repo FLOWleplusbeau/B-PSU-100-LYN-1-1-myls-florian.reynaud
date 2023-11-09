@@ -16,8 +16,7 @@ void recursive_dir(const char *dir, char **files, int nb_file,
 
     for (int i = 0; i < nb_file; i++){
         my_strcpy(path, dir);
-        if (dir[my_strlen(dir) - 1] != '/')
-            my_strcat(path, "/");
+        my_strcat(path, "/");
         my_strcat(path, files[i]);
         if (lstat(path, &sb) == -1)
             return;

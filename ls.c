@@ -75,6 +75,7 @@ static void put_file(const char *dir, char *name,
     char path[256];
 
     my_strcpy(path, dir);
+    my_strcat(path, "/");
     my_strcat(path, name);
     lstat(path, &sb);
     if (param->l == 1){
@@ -127,7 +128,7 @@ int main(int ac, char **av)
     char *dir;
     struct parameters param = create_param(ac, av);
 
-    dir = "./";
+    dir = ".";
     if (ac >= 3){
         dir = av[2];
     }
