@@ -66,6 +66,19 @@ static void time_sort_step(char **files, int to_sort_size, const char *dir)
     }
 }
 
+void rev_char_array(char *array[], int n)
+{
+    char *temp;
+    int j = n - 1;
+
+    for (int i = 0; i < j; i++) {
+        temp = array[i];
+        array[i] = array[j];
+        array[j] = temp;
+        j--;
+    }
+}
+
 void sort_file_array(char **files, int array_size, struct parameters *param,
     const char *dir)
 {
@@ -78,4 +91,6 @@ void sort_file_array(char **files, int array_size, struct parameters *param,
             name_sort_step(files, to_sort_size);
         to_sort_size -= 1;
     }
+    if (param->r == 1)
+        rev_char_array(files, array_size);
 }

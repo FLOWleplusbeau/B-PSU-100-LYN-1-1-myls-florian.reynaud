@@ -76,6 +76,6 @@ clean:
 
 fclean:	clean
 	rm -f	$(LIB_NAME)
-	rm -f ls
+	rm -f my_ls
 
 re:	fclean	make_lib	compile
