@@ -66,7 +66,7 @@ static void time_sort_step(char **files, int to_sort_size, const char *dir)
     }
 }
 
-void rev_char_array(char *array[], int n)
+static void rev_char_array(char *array[], int n)
 {
     char *temp;
     int j = n - 1;

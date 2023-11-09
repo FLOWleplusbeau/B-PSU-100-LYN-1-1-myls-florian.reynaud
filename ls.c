@@ -87,7 +87,21 @@ static void put_file(const char *dir, char *name,
     }
 }
 
-static void list_dir(const char *dir, struct parameters *param)
+static void put_dir(const char *dir, char **files, int nb_file,
+    struct parameters *param)
+{
+    if (param->l == 1){
+        put_dir_size(dir, param);
+    }
+    for (int i = 0; i < nb_file; i++){
+        put_file(dir, files[i], param);
+    }
+    if (param->l == 0){
+        my_putchar('\n');
+    }
+}
+
+void list_dir(const char *dir, struct parameters *param)
 {
     DIR *dirp = opendir(dir);
     struct dirent *lecture = readdir(dirp);
@@ -99,15 +113,12 @@ static void list_dir(const char *dir, struct parameters *param)
         lecture = readdir(dirp);
     }
     sort_file_array(files, nb_file, param, dir);
-    if (param->l == 1){
-        put_dir_size(dir, param);
+    if (param->r_maj == 1){
+        my_printf("%s: \n", dir);
     }
-    for (int i = 0; i < nb_file; i++){
-        put_file(dir, files[i], param);
-    }
-    if (param->l == 0){
-        my_putchar('\n');
-    }
+    put_dir(dir, files, nb_file, param);
+    if (param->r_maj == 1)
+        recursive_dir(dir, files, nb_file, param);
     closedir(dirp);
 }
 

@@ -7,6 +7,7 @@
 
 SRC =	file_type_and_permissions.c	\
 	file_array.c	\
+	recursive_dir.c	\
 	ls.c	\
 	param.c	\
 
