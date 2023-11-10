@@ -43,6 +43,13 @@ static void name_sort_step(char **files, int to_sort_size)
     }
 }
 
+static void get_file_path(char *path, const char *dir, char *file_name)
+{
+    my_strcpy(path, dir);
+    my_strcat(path, "/");
+    my_strcat(path, file_name);
+}
+
 static void time_sort_step(char **files, int to_sort_size, const char *dir)
 {
     char *tmp = NULL;
@@ -52,10 +59,8 @@ static void time_sort_step(char **files, int to_sort_size, const char *dir)
     char path2[256];
 
     for (int j = 0; j < to_sort_size; j++){
-        my_strcpy(path1, dir);
-        my_strcat(path1, files[j]);
-        my_strcpy(path2, dir);
-        my_strcat(path2, files[j + 1]);
+        get_file_path(path1, dir, files[j]);
+        get_file_path(path2, dir, files[j + 1]);
         lstat(path1, &sb1);
         lstat(path2, &sb2);
         if (sb1.st_mtime < sb2.st_mtime){
