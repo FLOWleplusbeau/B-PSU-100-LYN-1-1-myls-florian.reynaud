@@ -67,7 +67,7 @@ LIB_NAME	=	libmy.a
 all:	make_lib	compile
 
 compile:
-	gcc -g3 $(SRC) -o my_ls -L./ -lmy
+	gcc $(SRC) -o my_ls -L./ -lmy
 
 make_lib:	$(LIB_OBJ)
 	ar	rc	$(LIB_NAME)	$(LIB_OBJ)

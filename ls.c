@@ -83,7 +83,7 @@ static void put_file(const char *dir, char *name,
     } else {
         if (name[0] != '.' || param->a == 1){
             my_putstr(name);
-            my_putstr("  ");
+            my_putstr("\n");
         }
     }
 }
@@ -125,13 +125,21 @@ void list_dir(const char *dir, struct parameters *param)
 
 int main(int ac, char **av)
 {
-    char *dir;
     struct parameters param = create_param(ac, av);
+    char *dir[100];
+    int size = 0;
 
-    dir = ".";
-    if (ac >= 3){
-        dir = av[2];
+    for (int i = 1; i < ac; i++){
+        if (av[i][0] != '-'){
+            dir[size] = av[i];
+            size++;
+        }
     }
-    list_dir(dir, &param);
+    for (int i = 0; i < size; i++){
+        list_dir(dir[i], &param);
+    }
+    if (size == 0){
+        list_dir(".", &param);
+    }
     exit(0);
 }

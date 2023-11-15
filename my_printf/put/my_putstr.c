@@ -6,6 +6,14 @@
 */
 #include "../include/my.h"
 
+static int char_isprintable(char c)
+{
+    if (c >= 33 && c <= 126){
+        return (1);
+    }
+    return (0);
+}
+
 int my_putstr(char const *str)
 {
     char j = *str;
@@ -14,6 +22,8 @@ int my_putstr(char const *str)
     while (j != '\0'){
         j = str[k];
         k = k + 1;
-        my_putchar(j);
+        if (char_isprintable(j) || j == '\n'){
+            my_putchar(j);
+        }
     }
 }
