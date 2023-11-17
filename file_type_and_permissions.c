@@ -117,8 +117,8 @@ void put_file_is_directory(struct stat *sb)
 {
     char type = get_file_type(sb);
 
-    if (type == 'd'){
-        my_putchar('d');
+    if (type != 'f' && type != 'u'){
+        my_putchar(type);
     } else {
         my_putchar('-');
     }
